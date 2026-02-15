@@ -1,0 +1,398 @@
+/* PixelStudio - Professional Pixel Art Editor Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+    --accent: #e94560;
+    --accent-hover: #ff6b81;
+    --text-primary: #eee;
+    --text-secondary: #aaa;
+    --border: #2a2a4a;
+    --shadow: rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* ====== Toolbar ====== */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: var(--bg-secondary);
+    border-bottom: 2px solid var(--border);
+    gap: 12px;
+    box-shadow: 0 2px 8px var(--shadow);
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo {
+    font-size: 20px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 20px rgba(233, 69, 96, 0.3);
+}
+
+.toolbar button {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.toolbar button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(233, 69, 96, 0.3);
+}
+
+.toolbar button:active {
+    transform: scale(0.96);
+}
+
+.toolbar label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.toolbar input[type="number"] {
+    width: 54px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.toolbar input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(233, 69, 96, 0.2);
+}
+
+.toolbar input[type="range"] {
+    width: 90px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* ====== Workspace ====== */
+
+.workspace {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ====== Tools Panel ====== */
+
+.tools-panel {
+    width: 170px;
+    padding: 12px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.tool-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tool-btn {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 13px;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tool-btn:hover {
+    border-color: var(--accent);
+    background: rgba(233, 69, 96, 0.1);
+}
+
+.tool-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(233, 69, 96, 0.4);
+    font-weight: 600;
+}
+
+/* ====== Color Section ====== */
+
+.color-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#color-picker {
+    width: 100%;
+    height: 40px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 2px;
+    background: var(--bg-primary);
+}
+
+#color-picker:hover {
+    border-color: var(--accent);
+}
+
+.palette {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+}
+
+.palette-color {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.15s ease;
+}
+
+.palette-color:hover {
+    border-color: white;
+    transform: scale(1.1);
+    z-index: 1;
+}
+
+.palette-color.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 6px rgba(233, 69, 96, 0.5);
+}
+
+/* ====== Brush Section ====== */
+
+.brush-section label {
+    color: var(--text-secondary);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.brush-section input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* ====== Canvas Container ====== */
+
+.canvas-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background:
+        linear-gradient(45deg, #0d0d1a 25%, transparent 25%),
+        linear-gradient(-45deg, #0d0d1a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #0d0d1a 75%),
+        linear-gradient(-45deg, transparent 75%, #0d0d1a 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #111;
+    overflow: hidden;
+}
+
+#canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    cursor: crosshair;
+    border: 2px solid var(--border);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+#preview-canvas {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    border: 2px solid var(--border);
+    background: #000;
+    border-radius: 4px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ====== Layers Panel ====== */
+
+.layers-panel {
+    width: 190px;
+    padding: 12px;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.layers-panel h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#layers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.layer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.15s ease;
+}
+
+.layer-item:hover {
+    border-color: var(--accent-hover);
+    background: rgba(233, 69, 96, 0.05);
+}
+
+.layer-item.active {
+    border-color: var(--accent);
+    background: var(--bg-tertiary);
+    box-shadow: inset 0 0 0 1px rgba(233, 69, 96, 0.2);
+}
+
+.layer-item input[type="checkbox"] {
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.layer-item span {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.layer-controls {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.layer-controls button {
+    flex: 1;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    padding: 6px 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+
+.layer-controls button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.layer-controls button:active {
+    transform: scale(0.96);
+}
+
+/* ====== Scrollbar Styling ====== */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* ====== Tooltip styles ====== */
+
+[title] {
+    position: relative;
+}
